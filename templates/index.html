@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Home | CareerAI{% endblock %}
+
+{% block content %}
+
+<section class="hero text-center">
+
+    <h1>AI-Powered Career & Placement Assistant</h1>
+
+    <p>
+        Build your skills, discover career opportunities
+        and prepare confidently for placements.
+    </p>
+
+    {% if current_user.is_authenticated %}
+
+        <a href="{{ url_for('auth.dashboard') }}" class="btn btn-primary">
+            Go to Dashboard
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+            Get Started
+        </a>
+
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary">
+            Login
+        </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

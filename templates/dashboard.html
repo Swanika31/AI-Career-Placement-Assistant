@@ -1,0 +1,163 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CareerAI{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-2">Welcome, {{ current_user.full_name }}!</h2>
+
+    <p class="text-muted">
+        Welcome to your personal career and placement dashboard.
+    </p>
+
+    <div class="row g-4 mt-2">
+
+        <!-- My Profile -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h4>My Profile</h4>
+                <p>Manage your education, skills and career goals.</p>
+                <a href="{{ url_for('auth.profile') }}"
+                   class="btn btn-primary">
+                    Update Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- Resume Analyzer -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h4>AI Resume Analyzer</h4>
+                <p>Get AI feedback on your resume and identify missing skills.</p>
+
+                <a href="{{ url_for('resume.upload') }}"
+                   class="btn btn-primary">
+                    Analyze Resume
+                </a>
+
+                <a href="{{ url_for('resume.history') }}"
+                   class="btn btn-outline-primary mt-2">
+                    View Resume History
+                </a>
+            </div>
+        </div>
+
+        <!-- Career Guidance -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h4>AI Career Guidance</h4>
+                <p>Discover suitable career paths and identify skill gaps.</p>
+
+                <a href="{{ url_for('career.recommend') }}"
+                   class="btn btn-primary">
+                    Get Career Recommendations
+                </a>
+
+                <a href="{{ url_for('career.history') }}"
+                   class="btn btn-outline-primary mt-2">
+                    View Career History
+                </a>
+            </div>
+        </div>
+
+        <!-- Aptitude Practice -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h4>AI Aptitude Practice</h4>
+                <p>Improve your quantitative, logical and verbal reasoning skills.</p>
+
+                <a href="{{ url_for('placement.aptitude') }}"
+                   class="btn btn-primary">
+                    Start Practice
+                </a>
+
+                <a href="{{ url_for('placement.aptitude_history') }}"
+                   class="btn btn-outline-primary mt-2">
+                    View Performance History
+                </a>
+            </div>
+        </div>
+
+        <!-- Technical Interview -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h4>Technical Interview Preparation</h4>
+                <p>Prepare for technical interviews with AI-generated questions.</p>
+
+                <a href="{{ url_for('placement.technical_interview') }}"
+                   class="btn btn-primary">
+                    Start Preparation
+                </a>
+
+                <a href="{{ url_for('placement.technical_interview_history') }}"
+                   class="btn btn-outline-primary mt-2">
+                    View Interview History
+                </a>
+            </div>
+        </div>
+
+        <!-- Mock Interview -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h4>AI Mock Interview</h4>
+                <p>Practice interview questions and receive AI feedback.</p>
+
+                <a href="{{ url_for('placement.mock_interview') }}"
+                   class="btn btn-primary">
+                    Start Mock Interview
+                </a>
+
+                <a href="{{ url_for('placement.mock_interview_history') }}"
+                   class="btn btn-outline-primary mt-2">
+                    View Mock Interview History
+                </a>
+            </div>
+        </div>
+
+        <!-- Coding Practice -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h4>AI Coding Practice</h4>
+                <p>Practice coding problems and receive AI-based code reviews.</p>
+
+                <a href="{{ url_for('placement.coding_practice') }}"
+                   class="btn btn-primary">
+                    Start Coding
+                </a>
+            </div>
+        </div>
+
+        <!-- Performance Dashboard -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h4>Performance Dashboard</h4>
+                <p>Track your aptitude, interview and coding performance.</p>
+
+                <a href="{{ url_for('placement.performance_dashboard') }}"
+                   class="btn btn-primary">
+                    View Performance
+                </a>
+            </div>
+        </div>
+
+        <!-- Career Roadmap -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h4>AI Career Roadmap</h4>
+                <p>Get a personalized learning roadmap and track your progress.</p>
+
+                <a href="{{ url_for('placement.career_roadmap') }}"
+                   class="btn btn-primary">
+                    Explore Career Roadmap
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

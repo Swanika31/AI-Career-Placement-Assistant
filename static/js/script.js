@@ -1,0 +1,1 @@
+console.log("CareerAI Phase 2 loaded successfully!");

@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Coding Practice Result</h2>
+
+    <div class="card shadow p-4 mb-4">
+
+        <h3>{{ question.title }}</h3>
+
+        <p><strong>Category:</strong> {{ question.category or "Coding Practice" }}</p>
+
+        <h5>Problem</h5>
+        <p>{{ question.description }}</p>
+
+        <hr>
+
+        <h4>Evaluation Score</h4>
+
+        <div class="progress mb-3" style="height: 25px;">
+            <div class="progress-bar bg-success"
+                 role="progressbar"
+                 style="width: {{ evaluation.score }}%;">
+                {{ evaluation.score }}/100
+            </div>
+        </div>
+
+        <p>
+            <strong>Correctness:</strong>
+            {{ evaluation.correctness }}
+        </p>
+
+        <p>
+            <strong>Approach:</strong>
+            {{ evaluation.approach }}
+        </p>
+
+        <p>
+            <strong>Time Complexity:</strong>
+            {{ evaluation.time_complexity }}
+        </p>
+
+        <p>
+            <strong>Space Complexity:</strong>
+            {{ evaluation.space_complexity }}
+        </p>
+
+        <hr>
+
+        <h4>AI Feedback</h4>
+        <p>{{ evaluation.feedback }}</p>
+
+        <h4>Areas for Improvement</h4>
+
+        <ul>
+            {% for improvement in evaluation.improvements %}
+            <li>{{ improvement }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <div class="card shadow p-4 mb-4">
+
+        <h4>Your Submitted Code</h4>
+
+        <pre class="bg-light p-3 rounded"><code>{{ submitted_code }}</code></pre>
+
+    </div>
+
+    <a href="{{ url_for('placement.coding_practice') }}"
+       class="btn btn-primary">
+        Try Another Question
+    </a>
+
+</div>
+{% endblock %}

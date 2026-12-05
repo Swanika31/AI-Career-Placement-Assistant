@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">My Performance History</h2>
+
+    <div class="card shadow p-4">
+
+        {% if history %}
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Module</th>
+                        <th>Category</th>
+                        <th>Topic</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in history %}
+
+                    <tr>
+                        <td>
+                            {{ item.date.strftime('%d-%m-%Y') if item.date else 'N/A' }}
+                        </td>
+
+                        <td>{{ item.module }}</td>
+
+                        <td>{{ item.category }}</td>
+
+                        <td>{{ item.topic }}</td>
+
+                        <td>{{ item.score }} / {{ item.total }}</td>
+
+                        <td>
+                            {% if item.total > 0 %}
+                                {{ "%.2f"|format((item.score / item.total) * 100) }}%
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-info">
+            No performance history available yet.
+            Complete a practice activity to see your results here.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <a href="{{ url_for('placement.performance_dashboard') }}"
+       class="btn btn-primary mt-3">
+        Back to Performance Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Aptitude Test Result</h2>
+
+    <div class="card p-4 my-3">
+        <h3>Your Score: {{ score }} / {{ total }}</h3>
+        <h5>Percentage: {{ "%.2f"|format((score / total) * 100) }}%</h5>
+    </div>
+
+    <h4>Answer Review</h4>
+
+    {% for q in questions %}
+    {% set i = loop.index0 %}
+
+    <div class="card p-3 mb-3">
+        <h5>{{ loop.index }}. {{ q.question }}</h5>
+
+        <p>
+            Your Answer:
+            <strong>{{ answers[i].selected or "Not answered" }}</strong>
+        </p>
+
+        <p>
+            Correct Answer:
+            <strong>{{ q.correct_answer }}</strong>
+        </p>
+
+        <p>{{ q.explanation }}</p>
+    </div>
+
+    {% endfor %}
+
+    <a href="{{ url_for('placement.aptitude') }}"
+       class="btn btn-primary">
+        Try Again
+    </a>
+
+</div>
+
+{% endblock %}

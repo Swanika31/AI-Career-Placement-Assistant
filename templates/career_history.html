@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Career Recommendation History</h2>
+
+    {% if recommendations %}
+
+        {% for item in recommendations %}
+
+        <div class="card shadow-sm p-3 mb-3">
+
+            <h5>{{ item.target_role }}</h5>
+
+            <p><strong>Education:</strong> {{ item.education }}</p>
+
+            <p><strong>Skills:</strong> {{ item.skills }}</p>
+
+            <p><strong>Date:</strong> {{ item.created_at }}</p>
+
+            <a href="{{ url_for(
+                'career.view_recommendation',
+                recommendation_id=item.id
+            ) }}" class="btn btn-primary btn-sm">
+
+                View Recommendation
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No career recommendations found yet.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('career.recommend') }}"
+       class="btn btn-outline-secondary">
+        Generate New Recommendation
+    </a>
+
+</div>
+
+{% endblock %}

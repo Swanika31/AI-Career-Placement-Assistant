@@ -1,0 +1,218 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-3">AI-Powered Career Roadmap</h2>
+    <p class="text-muted">
+        Generate a personalized learning roadmap based on your career goal and current skills.
+    </p>
+
+    {% if roadmap %}
+
+        <!-- Roadmap Overview -->
+        <div class="card p-4 mb-4 shadow-sm">
+            <h4>{{ saved_roadmap.career_goal }}</h4>
+
+            <p><strong>Current Skills:</strong>
+                {{ saved_roadmap.current_skills }}
+            </p>
+
+            <p><strong>Progress:</strong>
+                {{ saved_roadmap.progress }}%
+            </p>
+
+            <div class="progress mb-3" style="height: 20px;">
+                <div class="progress-bar bg-success"
+                     role="progressbar"
+                     style="width: {{ saved_roadmap.progress }}%;"
+                     aria-valuenow="{{ saved_roadmap.progress }}"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                    {{ saved_roadmap.progress }}%
+                </div>
+            </div>
+
+            <p><strong>Status:</strong>
+                <span class="badge bg-primary">
+                    {{ saved_roadmap.status }}
+                </span>
+            </p>
+        </div>
+
+        <!-- Skill Gap Analysis -->
+        <div class="card p-4 mb-4">
+            <h4>1. Skill Gap Analysis</h4>
+            <ul>
+                {% for skill in roadmap.skill_gaps %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Skills to Learn -->
+        <div class="card p-4 mb-4">
+            <h4>2. Skills to Learn</h4>
+            <ul>
+                {% for skill in roadmap.target_skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Learning Phases -->
+        <div class="card p-4 mb-4">
+            <h4>3. Learning Phases</h4>
+
+            {% for phase in roadmap.learning_phases %}
+                <hr>
+                <h5>{{ phase.phase }} – {{ phase.duration }}</h5>
+                <p>{{ phase.description }}</p>
+
+                <strong>Topics:</strong>
+                <ul>
+                    {% for topic in phase.topics %}
+                        <li>{{ topic }}</li>
+                    {% endfor %}
+                </ul>
+            {% endfor %}
+        </div>
+
+        <!-- Recommended Projects -->
+        <div class="card p-4 mb-4">
+            <h4>4. Recommended Projects</h4>
+
+            {% for project in roadmap.projects %}
+                <hr>
+                <h5>{{ project.name }}</h5>
+                <p>{{ project.description }}</p>
+
+                <strong>Skills:</strong>
+                {{ project.skills | join(', ') }}
+            {% endfor %}
+        </div>
+
+        <!-- Recommended Courses -->
+        <div class="card p-4 mb-4">
+            <h4>5. Recommended Courses</h4>
+
+            {% for course in roadmap.courses %}
+                <hr>
+                <h5>{{ course.name }}</h5>
+                <p><strong>Platform:</strong> {{ course.platform }}</p>
+                <p>{{ course.purpose }}</p>
+            {% endfor %}
+        </div>
+
+        <!-- Weekly Learning Milestones -->
+        <div class="card p-4 mb-4 shadow-sm">
+            <h4>6. Weekly Learning Milestones</h4>
+
+            <p class="text-muted">
+                Mark each week as completed after finishing its learning tasks.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('placement.update_roadmap_progress', roadmap_id=saved_roadmap.id) }}">
+
+                {% for week in roadmap.weekly_milestones %}
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <h5>Week {{ week.week }}</h5>
+
+                        <p>{{ week.goal }}</p>
+
+                        <ul>
+                            {% for task in week.tasks %}
+                                <li>{{ task }}</li>
+                            {% endfor %}
+                        </ul>
+
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="completed_milestones"
+                                value="{{ loop.index0 }}"
+                                id="week{{ loop.index0 }}"
+                                {% if loop.index0 in completed_milestones %}
+                                    checked
+                                {% endif %}
+                            >
+
+                            <label class="form-check-label"
+                                   for="week{{ loop.index0 }}">
+                                Mark Week {{ week.week }} as Completed
+                            </label>
+                        </div>
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="btn btn-success mt-3">
+                    Save My Progress
+                </button>
+
+            </form>
+        </div>
+
+        <a href="{{ url_for('placement.career_roadmap') }}"
+           class="btn btn-primary mb-4">
+            Generate Another Roadmap
+        </a>
+
+    {% else %}
+
+        <!-- Generate Roadmap Form -->
+        <div class="card p-4 shadow-sm">
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Career Goal</label>
+
+                    <input type="text"
+                           name="career_goal"
+                           class="form-control"
+                           placeholder="Example: AI/ML Engineer"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Current Skills</label>
+
+                    <textarea name="current_skills"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Example: Python, C, SQL, Basic Machine Learning"
+                              required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Current Skill Level</label>
+
+                    <select name="skill_level"
+                            class="form-select"
+                            required>
+
+                        <option value="">Select your level</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Generate My Career Roadmap
+                </button>
+
+            </form>
+        </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}

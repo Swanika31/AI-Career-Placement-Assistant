@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}AI Resume Analyzer | CareerAI{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="text-center mb-3">AI Resume Analyzer</h2>
+
+    <p class="text-center text-muted">
+        Upload your resume to receive AI-powered career feedback.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label class="form-label">Target Career Role</label>
+
+        <input
+            type="text"
+            name="target_role"
+            class="form-control mb-3"
+            placeholder="Example: AI/ML Engineer"
+            required
+        >
+
+        <label class="form-label">Upload Resume</label>
+
+        <input
+            type="file"
+            name="resume"
+            class="form-control mb-3"
+            accept=".pdf,.docx"
+            required
+        >
+
+        <small class="text-muted">
+            Supported formats: PDF and DOCX. Maximum size: 5 MB.
+        </small>
+
+        <button type="submit" class="btn btn-primary w-100 mt-3">
+            Analyze My Resume
+        </button>
+
+    </form>
+
+</div>
+
+{% if analysis %}
+
+<div class="card p-4 mt-4">
+
+    <h3>Resume Analysis</h3>
+
+    <p><strong>File:</strong> {{ analysis.filename }}</p>
+
+    <p><strong>Target Role:</strong> {{ analysis.target_role }}</p>
+
+    <hr>
+
+    <div style="white-space: pre-wrap;">{{ analysis.analysis }}</div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

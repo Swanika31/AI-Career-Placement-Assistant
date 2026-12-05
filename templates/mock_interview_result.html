@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">AI Mock Interview Results</h2>
+
+    <div class="card shadow p-4 mb-4">
+
+        <h4>{{ role }}</h4>
+        <p>Topic: {{ topic }}</p>
+
+        <h2>{{ score }} / {{ maximum_score }}</h2>
+        <h4>{{ percentage }}%</h4>
+
+        <p>{{ evaluation.overall_feedback }}</p>
+
+    </div>
+
+    <div class="card shadow-sm p-4 mb-4">
+        <h5>Your Strengths</h5>
+
+        <ul>
+            {% for strength in evaluation.strengths %}
+                <li>{{ strength }}</li>
+            {% endfor %}
+        </ul>
+
+        <h5>Areas to Improve</h5>
+
+        <ul>
+            {% for area in evaluation.areas_to_improve %}
+                <li>{{ area }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    {% for question in questions %}
+
+        {% set result = evaluation.evaluations[loop.index0] %}
+
+        <div class="card shadow-sm p-3 mb-3">
+
+            <h5>Question {{ loop.index }}</h5>
+
+            <p>{{ question.question }}</p>
+
+            <p>
+                <strong>Your Answer:</strong>
+                {{ answers[loop.index0] or "Not answered" }}
+            </p>
+
+            <p>
+                <strong>Score:</strong>
+                {{ result.score }} / 10
+            </p>
+
+            <p>
+                <strong>Feedback:</strong>
+                {{ result.feedback }}
+            </p>
+
+            <p>
+                <strong>Suggested Answer:</strong>
+                {{ result.correct_answer }}
+            </p>
+
+            <p>
+                <strong>Improvement Tip:</strong>
+                {{ result.suggestion }}
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+    <a href="{{ url_for('placement.mock_interview') }}"
+       class="btn btn-primary">
+        Start Another Mock Interview
+    </a>
+
+</div>
+{% endblock %}

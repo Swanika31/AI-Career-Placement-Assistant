@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | CareerAI{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="text-center mb-4">Student Profile</h2>
+
+    <form method="POST">
+
+        <label class="form-label">Full Name</label>
+
+        <input
+            type="text"
+            class="form-control mb-3"
+            value="{{ current_user.full_name }}"
+            disabled
+        >
+
+        <label class="form-label">Email</label>
+
+        <input
+            type="email"
+            class="form-control mb-3"
+            value="{{ current_user.email }}"
+            disabled
+        >
+
+        <label class="form-label">College Name</label>
+
+        <input
+            type="text"
+            name="college"
+            class="form-control mb-3"
+            value="{{ profile.college or '' }}"
+            placeholder="Enter your college"
+        >
+
+        <label class="form-label">Degree</label>
+
+        <input
+            type="text"
+            name="degree"
+            class="form-control mb-3"
+            value="{{ profile.degree or '' }}"
+            placeholder="Example: B.Tech"
+        >
+
+        <label class="form-label">Branch</label>
+
+        <input
+            type="text"
+            name="branch"
+            class="form-control mb-3"
+            value="{{ profile.branch or '' }}"
+            placeholder="Example: Computer Science"
+        >
+
+        <label class="form-label">Graduation Year</label>
+
+        <input
+            type="number"
+            name="graduation_year"
+            class="form-control mb-3"
+            value="{{ profile.graduation_year or '' }}"
+            placeholder="Example: 2028"
+            min="2000"
+            max="2100"
+        >
+
+        <label class="form-label">Technical Skills</label>
+
+        <textarea
+            name="skills"
+            class="form-control mb-3"
+            rows="3"
+            placeholder="Python, Java, SQL, HTML, CSS..."
+        >{{ profile.skills or '' }}</textarea>
+
+        <label class="form-label">Target Career Role</label>
+
+        <input
+            type="text"
+            name="target_role"
+            class="form-control mb-3"
+            value="{{ profile.target_role or '' }}"
+            placeholder="Example: AI/ML Engineer"
+        >
+
+        <label class="form-label">LinkedIn Profile URL</label>
+
+        <input
+            type="url"
+            name="linkedin_url"
+            class="form-control mb-3"
+            value="{{ profile.linkedin_url or '' }}"
+            placeholder="https://linkedin.com/in/..."
+        >
+
+        <label class="form-label">GitHub Profile URL</label>
+
+        <input
+            type="url"
+            name="github_url"
+            class="form-control mb-3"
+            value="{{ profile.github_url or '' }}"
+            placeholder="https://github.com/..."
+        >
+
+        <button type="submit" class="btn btn-primary w-100">
+            Save Profile
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

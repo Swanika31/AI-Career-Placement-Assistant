@@ -1,0 +1,160 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">AI Technical Interview Preparation</h2>
+    <p class="text-muted">
+        Practice AI-generated technical interview questions.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if not quiz_started %}
+
+    <div class="card shadow p-4">
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Select Category</label>
+
+                <select name="category" id="category"
+                        class="form-select" required>
+                    <option value="">Choose Category</option>
+
+                    {% for category in categories %}
+                        <option value="{{ category }}">
+                            {{ category }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Topic</label>
+
+                <select name="topic" id="topic"
+                        class="form-select" required>
+                    <option value="">Choose Topic</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Difficulty</label>
+
+                <select name="difficulty" class="form-select" required>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Number of Questions</label>
+
+                <select name="count" class="form-select">
+                    <option value="5">5 Questions</option>
+                    <option value="10">10 Questions</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Generate Interview Questions
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <div class="card shadow p-4">
+
+        <h4>{{ topic }} Interview Questions</h4>
+
+        <p>
+            <strong>Category:</strong> {{ category }}<br>
+            <strong>Difficulty:</strong> {{ difficulty }}
+        </p>
+
+        
+<form method="POST"
+      action="{{ url_for('placement.submit_technical_interview') }}">
+
+    {% for question in questions %}
+
+        <div class="card shadow-sm p-3 mb-3">
+
+            <h5>Question {{ loop.index }}</h5>
+
+            <p>{{ question.question }}</p>
+
+            <label class="form-label">
+                Your Answer
+            </label>
+
+            <textarea
+                name="answer_{{ loop.index0 }}"
+                class="form-control"
+                rows="4"
+                placeholder="Type your answer here..."
+            ></textarea>
+
+        </div>
+
+    {% endfor %}
+
+    <button type="submit" class="btn btn-success">
+        Submit Answers for AI Evaluation
+    </button>
+
+</form>
+
+
+        <a href="{{ url_for('placement.technical_interview') }}"
+           class="btn btn-secondary">
+            Generate Another Set
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+{% if not quiz_started %}
+<script>
+    const categoryElement = document.getElementById("category");
+    const topicElement = document.getElementById("topic");
+
+    const categoryData = {{ categories | tojson }};
+
+    categoryElement.addEventListener("change", function () {
+        const selectedCategory = categoryElement.value;
+
+        topicElement.innerHTML =
+            '<option value="">Choose Topic</option>';
+
+        const topics = categoryData[selectedCategory] || [];
+
+        topics.forEach(function (topic) {
+            const option = document.createElement("option");
+            option.value = topic;
+            option.textContent = topic;
+            topicElement.appendChild(option);
+        });
+    });
+</script>
+{% endif %}
+
+{% endblock %}

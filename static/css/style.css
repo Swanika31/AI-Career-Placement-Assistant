@@ -1,0 +1,48 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+}
+
+.hero {
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #172554;
+}
+
+.hero p {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #555;
+}
+
+.form-container {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card {
+    height: 100%;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.feature-card h4 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #666;
+    min-height: 48px;
+}

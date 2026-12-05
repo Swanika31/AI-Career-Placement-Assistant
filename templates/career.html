@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>AI Career Recommendation</h2>
+    <p>Discover career paths based on your skills and interests.</p>
+
+    <div class="card shadow p-4 mt-4">
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Education</label>
+                <input type="text" name="education"
+                       class="form-control"
+                       placeholder="B.Tech CSE, 3rd Year"
+                       value="{{ request.form.get('education', '') }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Current Skills</label>
+                <textarea name="skills" class="form-control"
+                          rows="3"
+                          placeholder="Python, Java, SQL, HTML..."
+                          required>{{ request.form.get('skills', '') }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Interests</label>
+                <textarea name="interests" class="form-control"
+                          rows="3"
+                          placeholder="Artificial Intelligence, Web Development..."
+                          required>{{ request.form.get('interests', '') }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Target Career Role</label>
+                <input type="text" name="target_role"
+                       class="form-control"
+                       placeholder="AI/ML Engineer"
+                       value="{{ request.form.get('target_role', '') }}"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Generate Career Recommendations
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if recommendation %}
+    <div class="card shadow p-4 mt-4">
+
+        <h3>Your AI Career Recommendations</h3>
+
+        <div style="white-space: pre-wrap;">{{ recommendation }}</div>
+
+        <a href="{{ url_for('career.history') }}"
+           class="btn btn-outline-primary mt-3">
+            View Recommendation History
+        </a>
+
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

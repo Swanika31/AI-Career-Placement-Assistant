@@ -1,0 +1,168 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">AI Coding Practice</h2>
+
+    {% if not question_started %}
+
+    <div class="card shadow p-4">
+
+        <h4>Generate a Coding Question</h4>
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+
+                <select name="category" id="category"
+                        class="form-select" required>
+                    <option value="">Select Category</option>
+
+                    {% for category_name in categories %}
+                    <option value="{{ category_name }}">
+                        {{ category_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Topic</label>
+
+                <select name="topic" id="topic"
+                        class="form-select" required>
+                    <option value="">Select Topic</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Difficulty</label>
+
+                <select name="difficulty" class="form-select" required>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Generate Coding Question
+            </button>
+
+        </form>
+    </div>
+
+    {% else %}
+
+    <div class="card shadow p-4 mb-4">
+
+        <h3>{{ question.title }}</h3>
+
+        <p>
+            <strong>Category:</strong> {{ category }}
+        </p>
+
+        <p>
+            <strong>Topic:</strong> {{ topic }}
+        </p>
+
+        <p>
+            <strong>Difficulty:</strong> {{ difficulty }}
+        </p>
+
+        <hr>
+
+        <h5>Problem Description</h5>
+        <p>{{ question.description }}</p>
+
+        <h5>Input Format</h5>
+        <p>{{ question.input_format }}</p>
+
+        <h5>Output Format</h5>
+        <p>{{ question.output_format }}</p>
+
+        <h5>Constraints</h5>
+        <ul>
+            {% for constraint in question.constraints %}
+            <li>{{ constraint }}</li>
+            {% endfor %}
+        </ul>
+
+        <h5>Sample Input</h5>
+        <pre>{{ question.sample_input }}</pre>
+
+        <h5>Sample Output</h5>
+        <pre>{{ question.sample_output }}</pre>
+
+        <h5>Explanation</h5>
+        <p>{{ question.explanation }}</p>
+
+        <h5>Hints</h5>
+        <ul>
+            {% for hint in question.hints %}
+            <li>{{ hint }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <div class="card shadow p-4">
+
+        <h4>Python 3 Code Editor</h4>
+
+        <form method="POST"
+              action="{{ url_for('placement.submit_coding_practice') }}">
+
+            <textarea
+                name="submitted_code"
+                class="form-control font-monospace"
+                rows="15"
+                placeholder="Write your Python code here..."
+                required>{{ question.starter_code }}</textarea>
+
+            <button type="submit" class="btn btn-success mt-3">
+                Submit Code for Evaluation
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% if not question_started %}
+<script>
+    const categoryData = {{ categories | tojson }};
+
+    const categorySelect = document.getElementById("category");
+    const topicSelect = document.getElementById("topic");
+
+    categorySelect.addEventListener("change", function () {
+
+        const selectedCategory = this.value;
+
+        topicSelect.innerHTML =
+            '<option value="">Select Topic</option>';
+
+        if (selectedCategory && categoryData[selectedCategory]) {
+
+            categoryData[selectedCategory].forEach(function(topic) {
+
+                const option = document.createElement("option");
+
+                option.value = topic;
+                option.textContent = topic;
+
+                topicSelect.appendChild(option);
+            });
+        }
+    });
+</script>
+{% endif %}
+
+{% endblock %}

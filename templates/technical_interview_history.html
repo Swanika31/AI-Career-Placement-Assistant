@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Technical Interview History</h2>
+
+    {% if attempts %}
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Topic</th>
+                        <th>Difficulty</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for attempt in attempts %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ attempt.subject }}</td>
+                        <td>{{ attempt.difficulty }}</td>
+                        <td>
+                            {{ attempt.score }} /
+                            {{ attempt.total_questions * 10 }}
+                        </td>
+                        <td>
+                            {% if attempt.total_questions > 0 %}
+                                {{ "%.2f"|format(
+                                    attempt.score /
+                                    (attempt.total_questions * 10) * 100
+                                ) }}%
+                            {% else %}
+                                0%
+                            {% endif %}
+                        </td>
+                        <td>{{ attempt.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-info">
+            You haven't completed any technical interviews yet.
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('placement.technical_interview') }}"
+       class="btn btn-primary">
+        Practice Again
+    </a>
+
+</div>
+{% endblock %}
